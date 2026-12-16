@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public can read only published download records.
+    match /downloads/{itemId} {
+      allow read: if resource.data.active == true;
+      // Replace YOUR_ADMIN_UID with the UID shown in Firebase Authentication.
+      allow create, update, delete: if request.auth != null
+        && request.auth.uid == "YOUR_ADMIN_UID";
+    }
+  }
+}

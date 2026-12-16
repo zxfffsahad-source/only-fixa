@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Only Fixa — Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><a class="brand" href="./">ONLY FIXA <span class="verified">✓</span></a><a class="admin-link" href="./">View site</a></header>
+  <main class="wrap admin-wrap">
+    <h1>Admin Panel</h1>
+    <section id="loginBox" class="panel">
+      <h2>Admin login</h2>
+      <label>Email<input id="email" type="email" autocomplete="username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+      <button id="loginBtn">Login</button>
+      <p class="muted">Only the account UID added to the Firestore rules can manage content.</p>
+      <p id="loginMsg" class="message"></p>
+    </section>
+    <section id="adminBox" class="panel hidden">
+      <div class="row"><h2>Manage downloads</h2><button class="secondary" id="logoutBtn">Logout</button></div>
+      <form id="downloadForm">
+        <input id="docId" type="hidden">
+        <label>Button title<input id="title" maxlength="70" required placeholder="e.g. Game sensitivity guide"></label>
+        <label>Category<input id="category" maxlength="40" placeholder="Guides / Wallpapers / Apps"></label>
+        <label>Description<textarea id="description" maxlength="300" rows="3"></textarea></label>
+        <label>Download URL<input id="url" type="url" required placeholder="https://…"></label>
+        <label>Image URL (optional)<input id="imageUrl" type="url" placeholder="https://…"></label>
+        <label>Sort order<input id="sortOrder" type="number" value="0"></label>
+        <label class="check"><input id="active" type="checkbox" checked> Show on website</label>
+        <button type="submit">Save download button</button>
+        <button type="button" class="secondary" id="clearBtn">Clear form</button>
+        <p id="formMsg" class="message"></p>
+      </form>
+      <h2>Existing items</h2>
+      <div id="adminList"></div>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
